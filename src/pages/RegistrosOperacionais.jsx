@@ -91,7 +91,7 @@ function montarConteudoImpressaoRegistro(r, assinaturasOnline = [], versaoApp = 
   <div style="background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:4px 0;margin-bottom:16px;">
     <div style="padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;font-weight:700;color:#374151;text-transform:uppercase;">Dados do Registro</div>
     <table style="width:100%;border-collapse:collapse;">
-      ${[['Fiscal',r.fiscal],['Matrícula',r.matricula_fiscal],['Data/Hora',`${formatData(r.data_registro)} às ${r.hora_registro}`],['Local',r.endereco],['GPS',r.lat?`${r.lat}, ${r.lng}`:null],['Tema',r.tema],['Carga Horária',r.carga_horaria]].filter(([,v])=>v).map(([l,v])=>`<tr><td style="padding:7px 10px;color:#64748b;font-size:13px;border-bottom:1px solid #f1f5f9;">${l}</td><td style="padding:7px 10px;color:#1e293b;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #f1f5f9;">${v}</td></tr>`).join('')}
+      ${[['Fiscal',r.fiscal],['Matrícula',r.matricula_fiscal],['Data/Hora',`${formatData(r.data_registro)} às ${r.hora_registro}`],['Motivo',r.motivo],['Local',r.endereco],['GPS',r.lat?`${r.lat}, ${r.lng}`:null],['Tema',r.tema],['Carga Horária',r.carga_horaria]].filter(([,v])=>v).map(([l,v])=>`<tr><td style="padding:7px 10px;color:#64748b;font-size:13px;border-bottom:1px solid #f1f5f9;">${l}</td><td style="padding:7px 10px;color:#1e293b;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #f1f5f9;">${v}</td></tr>`).join('')}
     </table>
   </div>
   <div style="background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:16px;margin-bottom:16px;">
@@ -1265,6 +1265,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
                       ['Fiscal',        detalhe.fiscal],
                       ['Matrícula',     detalhe.matricula_fiscal],
                       ['Data / Hora',   `${formatData(detalhe.data_registro)} às ${detalhe.hora_registro}`],
+                      ['Motivo',        detalhe.motivo],
                       ['Local',         detalhe.endereco],
                       ['GPS',           detalhe.lat ? `${detalhe.lat}, ${detalhe.lng}` : null],
                       ['Tema',          detalhe.tema],
@@ -1485,6 +1486,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
                             <p style="font-size:14px;font-weight:800;color:#374151;margin:0 0 10px 0;">Dados do Registro</p>
                             ${infoRow('Fiscal', detalhe.fiscal)}
                             ${infoRow('Data / Hora', formatD(detalhe.data_registro) + ' às ' + detalhe.hora_registro)}
+                            ${infoRow('Motivo', detalhe.motivo)}
                             ${infoRow('Local', detalhe.endereco)}
                             ${infoRow('GPS', detalhe.lat ? detalhe.lat.toFixed(5) + ', ' + detalhe.lng.toFixed(5) : null)}
                             ${infoRow('Tema', detalhe.tema)}
