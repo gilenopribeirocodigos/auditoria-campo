@@ -134,7 +134,7 @@ function CorrigirPendenciaForm({ pendencia, onCancelar, onSalvo, usuarioLogado }
 
   return (
     <div style={{ marginTop: 10, background: '#fff', border: '1px solid #fcd34d', borderRadius: 10, padding: 12 }}>
-      <label style={{ fontSize: 11, fontWeight: 700, color: '#92400e', display: 'block', marginBottom: 4 }}>Direcionar para (Fiscal/Supervisor) *</label>
+      <label style={{ fontSize: 11, fontWeight: 700, color: '#92400e', display: 'block', marginBottom: 4 }}>Direcionar para (Supervisor de Campo/Supervisor) *</label>
       <SearchSelect
         opcoes={fiscais.map(f => ({ value: f.nome, label: f.matricula ? `${f.nome} (${f.matricula})` : f.nome }))}
         valor={nomeSuperv}
@@ -142,7 +142,7 @@ function CorrigirPendenciaForm({ pendencia, onCancelar, onSalvo, usuarioLogado }
           setNomeSuperv(v)
           setMatriculaSuperv(fiscais.find(f => f.nome === v)?.matricula || '')
         }}
-        placeholder="Selecione o fiscal..."
+        placeholder="Selecione o supervisor de campo..."
       />
       <label style={{ fontSize: 11, fontWeight: 700, color: '#92400e', display: 'block', margin: '10px 0 4px' }}>Colaborador 1</label>
       <input className="form-input" value={colab1} onChange={e => setColab1(e.target.value.toUpperCase())} />

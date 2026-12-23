@@ -183,7 +183,7 @@ function GrupoNC({ grupo, usuarioLogado, onTratado }) {
           </div>
           <p style={{ fontSize: 10.5, fontFamily: 'monospace', color: '#94a3b8', margin: '0 0 9px' }}>{grupo.numero_as || '—'}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <p style={{ fontSize: 11.5, color: '#64748b' }}>🧑 Fiscal: <strong style={{ color: '#1e293b' }}>{grupo.fiscal}</strong></p>
+            <p style={{ fontSize: 11.5, color: '#64748b' }}>🧑 Supervisor de Campo: <strong style={{ color: '#1e293b' }}>{grupo.fiscal}</strong></p>
             <p style={{ fontSize: 11.5, color: '#64748b' }}>
               📋 {TIPO_LABEL[grupo.tipo_auditoria] || grupo.tipo_auditoria || '—'} · OS {grupo.os || '—'} · UC {grupo.uc || '—'}
               {grupo.auditoria?.data_auditoria && ` · ${grupo.auditoria.data_auditoria}`}
@@ -969,7 +969,7 @@ function PainelAssinaturaFiscal({ nomeFiscal, assinatura, onAssinatura }) {
   return (
     <div style={{ background: '#fffbeb', border: '2px solid #f59e0b', borderRadius: 14, padding: 16, marginBottom: 14 }}>
       <p style={{ fontSize: 12, fontWeight: 800, color: '#92400e', textTransform: 'uppercase', letterSpacing: 0.4, marginBottom: 8 }}>
-        📝 Termo de Ciência do Fiscal {signed && <span style={{ color: '#16a34a' }}>· ✓ Assinado</span>}
+        📝 Termo de Ciência do Supervisor de Campo {signed && <span style={{ color: '#16a34a' }}>· ✓ Assinado</span>}
       </p>
       <p style={{ fontSize: 12, color: '#92400e', lineHeight: 1.6, marginBottom: 12 }}>
         Eu, <strong>{nomeFiscal || '—'}</strong>, atesto que as informações registradas neste checklist refletem a inspeção realizada em campo.
@@ -1210,13 +1210,13 @@ function CardReincidencia({ r, usuarioLogado, onTratado }) {
               <p style={{ marginBottom: 4 }}><strong>Eletricistas:</strong> {[r.tratamento_assinatura_nome, r.tratamento_assinatura2_nome].filter(Boolean).join(' e ')}</p>
             )}
             {r.reincidencia_termo_fiscal_nome && (
-              <p style={{ marginBottom: 8 }}><strong>Termo de Ciência do Fiscal:</strong> {r.reincidencia_termo_fiscal_nome}</p>
+              <p style={{ marginBottom: 8 }}><strong>Termo de Ciência do Supervisor de Campo:</strong> {r.reincidencia_termo_fiscal_nome}</p>
             )}
             {(() => {
               const assinaturas = [
                 ['Eletricista 1', r.tratamento_assinatura_nome, r.tratamento_assinatura_url],
                 ['Eletricista 2', r.tratamento_assinatura2_nome, r.tratamento_assinatura2_url],
-                ['Termo de Ciência do Fiscal', r.reincidencia_termo_fiscal_nome, r.reincidencia_termo_fiscal_assinatura_url],
+                ['Termo de Ciência do Supervisor de Campo', r.reincidencia_termo_fiscal_nome, r.reincidencia_termo_fiscal_assinatura_url],
               ].filter(([, , url]) => url)
               if (assinaturas.length === 0) return null
               return (
@@ -1707,7 +1707,7 @@ export default function TratamentoNaoConformidades({ usuarioLogado, onVoltar }) 
                     style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
                   >
                     <p style={{ fontSize: 11, fontWeight: 800, color: cor.texto, textTransform: 'uppercase', letterSpacing: 0.4, display: 'flex', alignItems: 'center', gap: 8 }}>
-                      📋 Por Fiscal ({resumoPorFiscal.length})
+                      📋 Por Supervisor de Campo ({resumoPorFiscal.length})
                       <span style={{ background: cor.bolaFundo, color: '#fff', borderRadius: 8, padding: '2px 8px', fontSize: 11 }}>
                         Total: {resumoPorFiscal.reduce((soma, r) => soma + r.qtd, 0)}
                       </span>
@@ -1760,7 +1760,7 @@ export default function TratamentoNaoConformidades({ usuarioLogado, onVoltar }) 
                   style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
                 >
                   <p style={{ fontSize: 11, fontWeight: 800, color: '#3730a3', textTransform: 'uppercase', letterSpacing: 0.4, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    📋 Por Fiscal ({resumoPorFiscalOc.length})
+                    📋 Por Supervisor de Campo ({resumoPorFiscalOc.length})
                     <span style={{ background: '#4f46e5', color: '#fff', borderRadius: 8, padding: '2px 8px', fontSize: 11 }}>
                       Total: {resumoPorFiscalOc.reduce((soma, r) => soma + r.qtd, 0)}
                     </span>
@@ -1812,7 +1812,7 @@ export default function TratamentoNaoConformidades({ usuarioLogado, onVoltar }) 
                   style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
                 >
                   <p style={{ fontSize: 11, fontWeight: 800, color: '#9a3412', textTransform: 'uppercase', letterSpacing: 0.4, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    📋 Por Fiscal ({resumoPorFiscalReinc.length})
+                    📋 Por Supervisor de Campo ({resumoPorFiscalReinc.length})
                     <span style={{ background: '#c2410c', color: '#fff', borderRadius: 8, padding: '2px 8px', fontSize: 11 }}>
                       Total: {resumoPorFiscalReinc.reduce((soma, r) => soma + r.qtd, 0)}
                     </span>

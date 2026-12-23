@@ -144,8 +144,8 @@ export default function S5Assinatura({ form, upd, next, prev }) {
       />
 
       <Alert type="warning">
-        ⚠️ Ao assinar, o eletricista declara ciência da auditoria realizada pelo fiscal{' '}
-        <strong>{form.fiscal || '(fiscal)'}</strong> em {form.data} às {form.hora}.
+        ⚠️ Ao assinar, o eletricista declara ciência da auditoria realizada pelo supervisor de campo{' '}
+        <strong>{form.fiscal || '(supervisor de campo)'}</strong> em {form.data} às {form.hora}.
       </Alert>
 
       <div style={{ height: 80 }} />

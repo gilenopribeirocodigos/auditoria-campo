@@ -173,7 +173,7 @@ export default function PCRelatorioFechamento({ fechamento, prestacoes, onFechar
               </div>
             </div>
 
-            <CartaoRanking titulo="🥇 Quem mais gastou — Fiscal" itens={analise.topFiscais.slice(0, 5)} sufixoQtd="prestação" />
+            <CartaoRanking titulo="🥇 Quem mais gastou — Supervisor de Campo" itens={analise.topFiscais.slice(0, 5)} sufixoQtd="prestação" />
             <CartaoRanking titulo="🍽️ Colaboradores com mais despesa" itens={analise.topColaboradores.slice(0, 5)} />
 
             {(analise.topViaturas.length > 0 || analise.topPrefixos.length > 0) && (

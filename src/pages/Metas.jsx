@@ -129,9 +129,9 @@ export default function Metas({ usuarioLogado, onVoltar }) {
             padding: '10px 16px', borderRadius: 8, fontSize: 13, cursor: 'pointer', marginBottom: 14,
           }}>← Voltar para Home</button>
           <div>
-            <h1 style={{ fontSize: 20, fontWeight: 800 }}>🎯 Metas por Fiscal</h1>
+            <h1 style={{ fontSize: 20, fontWeight: 800 }}>🎯 Metas por Supervisor de Campo</h1>
             <p style={{ fontSize: 12, opacity: 0.8, marginTop: 3 }}>
-              Cadastro de metas e feriados — apenas fiscais de campo
+              Cadastro de metas e feriados — apenas supervisores de campo
             </p>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function Metas({ usuarioLogado, onVoltar }) {
               borderRadius: 10, padding: '10px 14px', marginBottom: 14,
               fontSize: 12, color: '#15803d', fontWeight: 600,
             }}>
-              🎯 Exibindo apenas usuários marcados com "Aparece em Metas por Fiscal" — configure em Gestão de Usuários.
+              🎯 Exibindo apenas usuários marcados com "Aparece em Metas por Supervisor de Campo" — configure em Gestão de Usuários.
             </div>
 
             <div style={{ display: 'flex', gap: 10, marginBottom: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
@@ -194,20 +194,20 @@ export default function Metas({ usuarioLogado, onVoltar }) {
             {loading ? (
               <div style={{ textAlign: 'center', padding: 60, color: '#64748b' }}>
                 <div style={{ fontSize: 32, marginBottom: 12 }}>⏳</div>
-                <p>Carregando fiscais...</p>
+                <p>Carregando supervisores de campo...</p>
               </div>
             ) : fiscais.length === 0 ? (
               <div style={{ textAlign: 'center', padding: 60, color: '#94a3b8' }}>
                 <div style={{ fontSize: 40, marginBottom: 12 }}>🎯</div>
                 <p>Nenhum usuário marcado para receber meta.</p>
                 <p style={{ fontSize: 12, marginTop: 8 }}>
-                  Acesse <strong>Gestão de Usuários</strong> → edite um usuário → ative <strong>"🎯 Aparece em Metas por Fiscal"</strong>.
+                  Acesse <strong>Gestão de Usuários</strong> → edite um usuário → ative <strong>"🎯 Aparece em Metas por Supervisor de Campo"</strong>.
                 </p>
               </div>
             ) : (
               <div style={{ background: '#fff', borderRadius: 14, border: '1.5px solid #059669', padding: '16px' }}>
                 <p style={{ fontSize: 12, fontWeight: 700, color: '#065f46', marginBottom: 14, textTransform: 'uppercase', letterSpacing: 0.8 }}>
-                  Definindo metas para {mesLabel(mesAno)} — {fiscais.length} fiscal{fiscais.length > 1 ? 'is' : ''}
+                  Definindo metas para {mesLabel(mesAno)} — {fiscais.length} supervisor{fiscais.length > 1 ? 'es' : ''} de campo
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {fiscais.map((f, idx) => (

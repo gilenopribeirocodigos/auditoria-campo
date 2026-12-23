@@ -234,7 +234,7 @@ export default function PaginaAssinar({ tokenUUID }) {
         p => p.nome?.trim().toLowerCase() === nome.trim().toLowerCase()
       )
       if (!participanteEncontrado) {
-        setErro(`"${nome.trim()}" não está na lista de participantes. Somente as pessoas cadastradas pelo fiscal podem assinar.`)
+        setErro(`"${nome.trim()}" não está na lista de participantes. Somente as pessoas cadastradas pelo supervisor de campo podem assinar.`)
         return
       }
       if (participanteEncontrado.assinatura_url) {
@@ -307,8 +307,8 @@ export default function PaginaAssinar({ tokenUUID }) {
     </div>
   )
   if (fase === 'erro')       return telaSimples('❌', 'Link inválido', 'Este link não existe ou foi removido.', '#dc2626')
-  if (fase === 'expirado')   return telaSimples('⏰', 'Link expirado', 'O prazo para assinar encerrou. Solicite um novo link ao fiscal.', '#d97706')
-  if (fase === 'encerrado')  return telaSimples('🔒', 'Link encerrado', 'O fiscal encerrou este link.', '#64748b')
+  if (fase === 'expirado')   return telaSimples('⏰', 'Link expirado', 'O prazo para assinar encerrou. Solicite um novo link ao supervisor de campo.', '#d97706')
+  if (fase === 'encerrado')  return telaSimples('🔒', 'Link encerrado', 'O supervisor de campo encerrou este link.', '#64748b')
 
   if (fase === 'sucesso') return (
     <div style={styles.tela}>
@@ -333,7 +333,7 @@ export default function PaginaAssinar({ tokenUUID }) {
               <span style={{ fontSize: 15, fontWeight: 800, color: tipoConfig?.color }}>{tipoConfig?.label}</span>
             </div>
             <p style={{ fontSize: 13, color: '#475569' }}>
-              <strong>Fiscal:</strong> {registro.fiscal}<br />
+              <strong>Supervisor de Campo:</strong> {registro.fiscal}<br />
               <strong>Data:</strong> {formatData(registro.data_registro)} às {registro.hora_registro}
             </p>
           </div>
@@ -375,7 +375,7 @@ export default function PaginaAssinar({ tokenUUID }) {
           <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #e2e8f0', padding: 16, marginBottom: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 700, color: '#374151', marginBottom: 10, textTransform: 'uppercase' }}>Detalhes do Registro</p>
             {[
-              ['Fiscal',    registro.fiscal],
+              ['Supervisor de Campo', registro.fiscal],
               ['Data/Hora', `${formatData(registro.data_registro)} às ${registro.hora_registro}`],
               ['Local',     registro.endereco],
               registro.tipo_medida ? ['Medida', TIPO_MEDIDA_LABEL[registro.tipo_medida]] : null,

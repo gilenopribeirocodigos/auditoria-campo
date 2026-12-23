@@ -105,7 +105,7 @@ export default function SS2Evidencias({ form, upd, next, prev }) {
       <h2 style={{ fontSize: 17, fontWeight: 800, color: '#1e293b', marginBottom: 4 }}>Evidências</h2>
       <p style={{ fontSize: 13, color: '#64748b', marginBottom: 4 }}>Adicione pelo menos <strong>1 foto</strong> de evidência.</p>
       <p style={{ fontSize: 12, color: '#94a3b8', marginBottom: 20, lineHeight: 1.5 }}>
-        📍 As fotos serão marcadas com GPS, nome do fiscal e data/hora automaticamente.
+        📍 As fotos serão marcadas com GPS, nome do supervisor de campo e data/hora automaticamente.
       </p>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>

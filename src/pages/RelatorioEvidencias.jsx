@@ -108,7 +108,7 @@ function montarSlideHtml(r, idx, total) {
 
             <!-- Fiscal -->
             <div style="margin-bottom:10px;flex-shrink:0;">
-              <div style="font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:2px;">Fiscal Responsável</div>
+              <div style="font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:2px;">Supervisor de Campo Responsável</div>
               <div style="font-size:13px;font-weight:700;color:#1e293b;">${r.fiscal || '—'}</div>
               ${r.matricula_fiscal ? `<div style="font-size:11px;color:#64748b;">Mat: ${r.matricula_fiscal}</div>` : ''}
               ${r.endereco ? `<div style="font-size:11px;color:#64748b;margin-top:2px;">📍 ${r.endereco}</div>` : ''}

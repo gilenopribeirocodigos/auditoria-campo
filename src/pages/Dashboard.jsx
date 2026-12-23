@@ -231,7 +231,7 @@ export default function Dashboard({ usuarioLogado, onVoltar }) {
       const nao        = auds.filter(a => a.status === 'NÃO ATENDE').length
       const notaMedia  = auds.length > 0 ? (auds.reduce((acc, a) => acc + Number(a.nota), 0) / auds.length).toFixed(1) : '—'
       const notaHoje   = audsHoje.length > 0 ? (audsHoje.reduce((acc, a) => acc + Number(a.nota), 0) / audsHoje.length).toFixed(1) : '—'
-      // Sem meta cadastrada (ex.: fiscal com "Aparece em Metas por Fiscal"
+      // Sem meta cadastrada (ex.: supervisor de campo com "Aparece em Metas por Supervisor de Campo"
       // desligado, mas que tem auditorias no nome) não é "0% cumprido" — é
       // "não há meta pra cumprir". Mostra como 100% (sem nada faltando) em
       // vez de aparecer como se tivesse zerado a meta.
@@ -258,7 +258,7 @@ export default function Dashboard({ usuarioLogado, onVoltar }) {
     { id: 'meta_dia', label: '📅 Meta do Dia'     },
     { id: 'meta_mes', label: '📊 Meta do Mês'     },
     { id: 'equipes',  label: '🚗 Ranking Equipes' },
-    { id: 'fiscais',  label: '👤 Ranking Fiscais' },
+    { id: 'fiscais',  label: '👤 Ranking Supervisores de Campo' },
   ]
 
   // ── bloco ranking ─────────────────────────────────────────────────────────
@@ -328,7 +328,7 @@ export default function Dashboard({ usuarioLogado, onVoltar }) {
           <div>
             <h1 style={{ fontSize: 20, fontWeight: 800 }}>📊 Dashboard — Ranking Operacional</h1>
             <p style={{ fontSize: 12, opacity: 0.8, marginTop: 3 }}>
-              Visão consolidada do desempenho de equipes e fiscais
+              Visão consolidada do desempenho de equipes e supervisores de campo
               {filtros.temSegregacao && (
                 <span style={{
                   marginLeft: 8, padding: '2px 8px', borderRadius: 10,
@@ -397,9 +397,9 @@ export default function Dashboard({ usuarioLogado, onVoltar }) {
                   <div style={{ textAlign: 'center', padding: 60, color: '#94a3b8' }}>
                     <div style={{ fontSize: 40, marginBottom: 12 }}>🎯</div>
                     <p>{filtroHierarquicoAtivo
-                      ? 'Nenhum fiscal com auditorias para os filtros selecionados.'
+                      ? 'Nenhum supervisor de campo com auditorias para os filtros selecionados.'
                       : `Nenhuma meta cadastrada para ${mesesAtivosLabel}.`}</p>
-                    {!filtroHierarquicoAtivo && <p style={{ fontSize: 12, marginTop: 8 }}>Acesse <strong>Metas por Fiscal</strong> para cadastrar.</p>}
+                    {!filtroHierarquicoAtivo && <p style={{ fontSize: 12, marginTop: 8 }}>Acesse <strong>Metas por Supervisor de Campo</strong> para cadastrar.</p>}
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -461,9 +461,9 @@ export default function Dashboard({ usuarioLogado, onVoltar }) {
                   <div style={{ textAlign: 'center', padding: 60, color: '#94a3b8' }}>
                     <div style={{ fontSize: 40, marginBottom: 12 }}>🎯</div>
                     <p style={{ marginBottom: 8 }}>{filtroHierarquicoAtivo
-                      ? 'Nenhum fiscal com auditorias para os filtros selecionados.'
+                      ? 'Nenhum supervisor de campo com auditorias para os filtros selecionados.'
                       : `Nenhuma meta cadastrada para ${mesesAtivosLabel}.`}</p>
-                    {!filtroHierarquicoAtivo && <p style={{ fontSize: 12 }}>Acesse <strong>Metas por Fiscal</strong> para cadastrar.</p>}
+                    {!filtroHierarquicoAtivo && <p style={{ fontSize: 12 }}>Acesse <strong>Metas por Supervisor de Campo</strong> para cadastrar.</p>}
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

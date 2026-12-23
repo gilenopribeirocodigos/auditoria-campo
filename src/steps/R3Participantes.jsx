@@ -252,7 +252,7 @@ function ModalImportarSupervisor({ participantesJaAdicionados, onImportar, onFec
           <button onClick={() => setAba('usuarios')} style={{ padding: '10px 8px', borderRadius: 10, border: `2px solid ${aba === 'usuarios' ? '#0f766e' : '#e2e8f0'}`, background: aba === 'usuarios' ? '#f0fdfa' : '#f8fafc', cursor: 'pointer', textAlign: 'center' }}>
             <div style={{ fontSize: 16, marginBottom: 2 }}>🧑‍💼</div>
             <div style={{ fontSize: 12, fontWeight: 700, color: aba === 'usuarios' ? '#0f766e' : '#374151' }}>Usuários do Sistema</div>
-            <div style={{ fontSize: 10, color: '#64748b' }}>Supervisores e fiscais</div>
+            <div style={{ fontSize: 10, color: '#64748b' }}>Supervisores e supervisores de campo</div>
           </button>
         </div>
 

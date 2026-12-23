@@ -91,7 +91,7 @@ function montarConteudoImpressaoRegistro(r, assinaturasOnline = [], versaoApp = 
   <div style="background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:4px 0;margin-bottom:16px;">
     <div style="padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;font-weight:700;color:#374151;text-transform:uppercase;">Dados do Registro</div>
     <table style="width:100%;border-collapse:collapse;">
-      ${[['Fiscal',r.fiscal],['Matrícula',r.matricula_fiscal],['Data/Hora',`${formatData(r.data_registro)} às ${r.hora_registro}`],['Motivo',r.motivo],['Local',r.endereco],['GPS',r.lat?`${r.lat}, ${r.lng}`:null],['Tema',r.tema],['Carga Horária',r.carga_horaria]].filter(([,v])=>v).map(([l,v])=>`<tr><td style="padding:7px 10px;color:#64748b;font-size:13px;border-bottom:1px solid #f1f5f9;">${l}</td><td style="padding:7px 10px;color:#1e293b;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #f1f5f9;">${v}</td></tr>`).join('')}
+      ${[['Supervisor de Campo',r.fiscal],['Matrícula',r.matricula_fiscal],['Data/Hora',`${formatData(r.data_registro)} às ${r.hora_registro}`],['Motivo',r.motivo],['Local',r.endereco],['GPS',r.lat?`${r.lat}, ${r.lng}`:null],['Tema',r.tema],['Carga Horária',r.carga_horaria]].filter(([,v])=>v).map(([l,v])=>`<tr><td style="padding:7px 10px;color:#64748b;font-size:13px;border-bottom:1px solid #f1f5f9;">${l}</td><td style="padding:7px 10px;color:#1e293b;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #f1f5f9;">${v}</td></tr>`).join('')}
     </table>
   </div>
   <div style="background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:16px;margin-bottom:16px;">
@@ -370,7 +370,7 @@ function montarConteudoImpressaoReincidencia(r, versaoApp = '') {
   const assinantesTratamento = [
     ['Eletricista 1', r.tratamento_assinatura_nome, r.tratamento_assinatura_url],
     ['Eletricista 2', r.tratamento_assinatura2_nome, r.tratamento_assinatura2_url],
-    ['Termo de Ciência do Fiscal', r.reincidencia_termo_fiscal_nome, r.reincidencia_termo_fiscal_assinatura_url],
+    ['Termo de Ciência do Supervisor de Campo', r.reincidencia_termo_fiscal_nome, r.reincidencia_termo_fiscal_assinatura_url],
   ].filter(([, , url]) => url)
 
   return `
@@ -386,7 +386,7 @@ function montarConteudoImpressaoReincidencia(r, versaoApp = '') {
     <div style="padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;font-weight:700;color:#374151;text-transform:uppercase;">Dados do Lançamento</div>
     <table style="width:100%;border-collapse:collapse;">
       ${[
-        ['Fiscal', r.aberto_por],
+        ['Supervisor de Campo', r.aberto_por],
         ['Matrícula', r.matricula_aberto_por],
         ['Data/Hora', formatDataHora(r.criado_em)],
         ['Equipe', r.prefixo],
@@ -456,7 +456,7 @@ function montarConteudoImpressaoReincidencia(r, versaoApp = '') {
     ${(r.tratamento_assinatura_nome || r.tratamento_assinatura2_nome || r.reincidencia_termo_fiscal_nome) ? `
     <div style="font-size:10.5px;font-weight:800;color:#166534;text-transform:uppercase;letter-spacing:0.3px;margin:10px 0 6px;">✍️ Ciência</div>
     ${(r.tratamento_assinatura_nome || r.tratamento_assinatura2_nome) ? `<div style="font-size:11.5px;color:#1e293b;margin-bottom:4px;"><strong>Eletricistas:</strong> ${[r.tratamento_assinatura_nome, r.tratamento_assinatura2_nome].filter(Boolean).join(' e ')}</div>` : ''}
-    ${r.reincidencia_termo_fiscal_nome ? `<div style="font-size:11.5px;color:#1e293b;margin-bottom:10px;"><strong>Termo de Ciência do Fiscal:</strong> ${r.reincidencia_termo_fiscal_nome}</div>` : ''}
+    ${r.reincidencia_termo_fiscal_nome ? `<div style="font-size:11.5px;color:#1e293b;margin-bottom:10px;"><strong>Termo de Ciência do Supervisor de Campo:</strong> ${r.reincidencia_termo_fiscal_nome}</div>` : ''}
     ` : ''}
 
     ${assinantesTratamento.length > 0 ? `
@@ -836,7 +836,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
         />
       </div>
       <div>
-        <label style={LABEL_STYLE}>Fiscal / Usuário</label>
+        <label style={LABEL_STYLE}>Supervisor de Campo / Usuário</label>
         <MultiSelect
           opcoes={fiscaisLista}
           selecionados={fiscaisSel}
@@ -1262,7 +1262,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
 
                   <div style={{ background: '#f8fafc', borderRadius: 12, padding: 14, marginBottom: 14 }}>
                     {[
-                      ['Fiscal',        detalhe.fiscal],
+                      ['Supervisor de Campo', detalhe.fiscal],
                       ['Matrícula',     detalhe.matricula_fiscal],
                       ['Data / Hora',   `${formatData(detalhe.data_registro)} às ${detalhe.hora_registro}`],
                       ['Motivo',        detalhe.motivo],
@@ -1484,7 +1484,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
                           </div>
                           <div style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:16px;margin-bottom:16px;">
                             <p style="font-size:14px;font-weight:800;color:#374151;margin:0 0 10px 0;">Dados do Registro</p>
-                            ${infoRow('Fiscal', detalhe.fiscal)}
+                            ${infoRow('Supervisor de Campo', detalhe.fiscal)}
                             ${infoRow('Data / Hora', formatD(detalhe.data_registro) + ' às ' + detalhe.hora_registro)}
                             ${infoRow('Motivo', detalhe.motivo)}
                             ${infoRow('Local', detalhe.endereco)}
@@ -1780,7 +1780,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
                 ['No. REIC',        numeroOcorrencia(r)],
                 ['Tipo Tratamento', 'Reincidência'],
                 ['Data / Hora',     new Date(r.criado_em).toLocaleString('pt-BR')],
-                ['Fiscal',          r.aberto_por],
+                ['Supervisor de Campo', r.aberto_por],
                 ['Matrícula',       r.matricula_aberto_por],
                 ['Equipe',          r.prefixo],
                 ['Direcionado para', r.direcionado_para],
@@ -1926,7 +1926,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
                             <p style={{ fontSize: 11.5, color: '#1e293b', marginBottom: 4 }}><strong>Eletricistas:</strong> {[r.tratamento_assinatura_nome, r.tratamento_assinatura2_nome].filter(Boolean).join(' e ')}</p>
                           )}
                           {r.reincidencia_termo_fiscal_nome && (
-                            <p style={{ fontSize: 11.5, color: '#1e293b', marginBottom: 10 }}><strong>Termo de Ciência do Fiscal:</strong> {r.reincidencia_termo_fiscal_nome}</p>
+                            <p style={{ fontSize: 11.5, color: '#1e293b', marginBottom: 10 }}><strong>Termo de Ciência do Supervisor de Campo:</strong> {r.reincidencia_termo_fiscal_nome}</p>
                           )}
                         </>
                       )}
@@ -1935,7 +1935,7 @@ export default function RegistrosOperacionais({ usuarioLogado, onVoltar, onNovo 
                         const assinaturas = [
                           ['Eletricista 1', r.tratamento_assinatura_nome, r.tratamento_assinatura_url],
                           ['Eletricista 2', r.tratamento_assinatura2_nome, r.tratamento_assinatura2_url],
-                          ['Termo de Ciência do Fiscal', r.reincidencia_termo_fiscal_nome, r.reincidencia_termo_fiscal_assinatura_url],
+                          ['Termo de Ciência do Supervisor de Campo', r.reincidencia_termo_fiscal_nome, r.reincidencia_termo_fiscal_assinatura_url],
                         ].filter(([, , url]) => url)
                         if (assinaturas.length === 0) return null
                         return (

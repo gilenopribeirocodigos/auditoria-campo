@@ -88,15 +88,15 @@ export default function R2Identificacao({ form, upd, next, prev }) {
 
       {/* Fiscal */}
       <div className="form-group">
-        <label className="form-label">Nome do Fiscal *</label>
+        <label className="form-label">Nome do Supervisor de Campo *</label>
         <input className="form-input" value={form.fiscal}
           onChange={e => upd('fiscal', e.target.value.toUpperCase())}
-          placeholder="Nome completo do fiscal" />
+          placeholder="Nome completo do supervisor de campo" />
       </div>
 
       {/* Matrícula */}
       <div className="form-group">
-        <label className="form-label">Matrícula do Fiscal</label>
+        <label className="form-label">Matrícula do Supervisor de Campo</label>
         <input className="form-input" value={form.matricula_fiscal}
           onChange={e => upd('matricula_fiscal', e.target.value)}
           placeholder="Matrícula" inputMode="numeric"

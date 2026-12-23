@@ -459,14 +459,14 @@ export default function S1Identificacao({ form, upd, setForm, next, prev, pautaA
 
   return (
     <div>
-      <p className="section-title">Dados do Fiscal</p>
+      <p className="section-title">Dados do Supervisor de Campo</p>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         <Field label="Data" value={form.data} onChange={v => upd('data', v)} type="date" />
         <Field label="Hora" value={form.hora} onChange={v => upd('hora', v)} type="time" />
       </div>
 
       <AutocompleteInput
-        label="Nome do Fiscal"
+        label="Nome do Supervisor de Campo"
         value={form.fiscal}
         onChange={onFiscalChange}
         onSelect={onFiscalSelect}

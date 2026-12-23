@@ -786,7 +786,7 @@ export default function App() {
               background: 'linear-gradient(135deg, rgba(5,150,105,0.9), rgba(6,95,70,0.9))', color: '#fff', border: 'none',
               padding: '16px', borderRadius: 14, fontSize: 15, fontWeight: 700,
               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-            }}>📍 Fiscais em Campo</button>
+            }}>📍 Supervisores em Campo</button>
           )}
 
           {/* Sem gate de permissão: qualquer fiscal precisa poder checar o
@@ -805,7 +805,7 @@ export default function App() {
               background: 'rgba(5,150,105,0.9)', color: '#fff', border: 'none',
               padding: '16px', borderRadius: 14, fontSize: 15, fontWeight: 700,
               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-            }}>🎯 Metas por Fiscal</button>
+            }}>🎯 Metas por Supervisor de Campo</button>
           )}
 
           {temPermissao(usuario, 'feedbacks') && (

@@ -163,7 +163,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
             ${infoRow('No. AS', form.numeroAS || pautaAtiva?.numero_as)}
             ${form.motivoAuditoria ? infoRow('Motivo da Auditoria', form.motivoAuditoria) : ''}
             ${infoRow('Status do Serviço', form.produtivo ? 'Produtivo' : 'Improdutivo')}
-            ${infoRow('Fiscal',         form.fiscal)}
+            ${infoRow('Supervisor de Campo', form.fiscal)}
             ${infoRow('Matrícula',      form.matricula)}
             ${infoRow('Equipe',         form.prefixo)}
             ${infoRow('OS',             form.os)}
@@ -200,7 +200,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
           ${form.feedback || form.observacoes ? `
           <div style="background:#fffbeb;border:2px solid #fcd34d;border-radius:16px;padding:18px;margin-bottom:16px;">
             ${form.feedback ? `
-              <p style="font-size:14px;font-weight:900;color:#92400e;margin:0 0 6px 0;text-transform:uppercase;letter-spacing:0.5px;">Feedback do Fiscal:</p>
+              <p style="font-size:14px;font-weight:900;color:#92400e;margin:0 0 6px 0;text-transform:uppercase;letter-spacing:0.5px;">Feedback do Supervisor de Campo:</p>
               <p style="font-size:17px;color:#1e293b;font-weight:600;line-height:1.6;margin:0 0 ${form.observacoes ? '16px' : '0'} 0;">${form.feedback}</p>` : ''}
             ${form.observacoes ? `
               <p style="font-size:14px;font-weight:900;color:#92400e;margin:0 0 6px 0;text-transform:uppercase;letter-spacing:0.5px;">Observações:</p>
@@ -440,7 +440,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
       if (form.assinatura)  assinaturaUrl  = await uploadBase64(form.assinatura,  `${auditId}/assinatura_1.png`)
       if (form.assinatura2) assinatura2Url = await uploadBase64(form.assinatura2, `${auditId}/assinatura_2.png`)
 
-      // ── Termo de Ciência do Fiscal (só Desempenho, quando há NC) ──
+      // ── Termo de Ciência do Supervisor de Campo (só Desempenho, quando há NC) ──
       let fiscalAssinaturaUrl = null
       if (precisaTratarNc && form.fiscalAssinatura) {
         fiscalAssinaturaUrl = await uploadBase64(form.fiscalAssinatura, `${auditId}/assinatura_fiscal_nc.png`)
@@ -565,7 +565,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
           {form.qtdeCabosOs && <InfoRow label="Qtde Cabos OS" value={`${form.qtdeCabosOs}m`} />}
           {form.qtdeCabosEmCampo && <InfoRow label="Qtde Cabos em Campo" value={`${form.qtdeCabosEmCampo}m`} />}
           <InfoRow label="Status do Serviço" value={form.produtivo ? 'Produtivo' : 'Improdutivo'} />
-          <InfoRow label="Fiscal"         value={form.fiscal} />
+          <InfoRow label="Supervisor de Campo" value={form.fiscal} />
           <InfoRow label="Matrícula"      value={form.matricula} />
           <InfoRow label="Equipe"         value={form.prefixo} />
           <InfoRow label="OS"             value={form.os} />
@@ -592,7 +592,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
         {(form.feedback || form.observacoes) && (
           <div className="card">
             {form.feedback && <>
-              <p style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 4 }}>FEEDBACK DO FISCAL:</p>
+              <p style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 4 }}>FEEDBACK DO SUPERVISOR DE CAMPO:</p>
               <p style={{ fontSize: 12, color: '#475569', lineHeight: 1.5, marginBottom: form.observacoes ? 12 : 0 }}>{form.feedback}</p>
             </>}
             {form.observacoes && <>
@@ -694,7 +694,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
           </div>
 
           <PainelAssinatura
-            label="Fiscal"
+            label="Supervisor de Campo"
             nome={form.fiscalAssinaturaNome}
             onNome={v => upd('fiscalAssinaturaNome', v)}
             assinatura={form.fiscalAssinatura}
@@ -702,7 +702,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
             obrigatorio={true}
           />
           <p style={{ fontSize: 11, color: '#78350f' }}>
-            Termo de Ciência do Fiscal — atesto que expliquei a não conformidade ao eletricista e orientei a correção.
+            Termo de Ciência do Supervisor de Campo — atesto que expliquei a não conformidade ao eletricista e orientei a correção.
           </p>
         </div>
       )}
@@ -714,7 +714,7 @@ export default function S6Resultado({ form, upd, setForm, setStep, pautaAtiva, o
           <>
             {precisaTratarNc && !tratamentoNcOk && (
               <div className="alert alert-warning" style={{ marginBottom: 10 }}>
-                ⚠️ Marque o check e colete a assinatura do fiscal (Termo de Ciência) para liberar o salvamento.
+                ⚠️ Marque o check e colete a assinatura do supervisor de campo (Termo de Ciência) para liberar o salvamento.
               </div>
             )}
             <button className="btn-primary" onClick={salvar} disabled={!tratamentoNcOk}

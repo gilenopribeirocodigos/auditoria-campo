@@ -159,7 +159,7 @@ export default function PaginaAlertaSTC({ token }) {
             </span>
           </div>
 
-          <Campo rotulo="Fiscal responsável" valor={alerta.fiscal_nome || alerta.lider} />
+          <Campo rotulo="Supervisor de Campo responsável" valor={alerta.fiscal_nome || alerta.lider} />
           <Campo rotulo="Equipe / recurso" valor={alerta.recurso} />
           <Campo rotulo="Ordem de serviço" valor={alerta.ordem_servico} destaque />
           <Campo rotulo="Atividade" valor={alerta.tipo_atividade} />

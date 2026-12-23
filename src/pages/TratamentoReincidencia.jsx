@@ -64,7 +64,7 @@ function CampoFiscalDestino({ nome, matricula, onNome, onMatricula }) {
   if (semLista || (carregado && fiscais.length === 0)) {
     return (
       <div className="form-group">
-        <label className="form-label">Direcionar para (Fiscal/Supervisor) *</label>
+        <label className="form-label">Direcionar para (Supervisor de Campo/Supervisor) *</label>
         <input className="form-input" value={nome}
           onChange={e => onNome(e.target.value.toUpperCase())}
           placeholder="Nome completo" />
@@ -77,7 +77,7 @@ function CampoFiscalDestino({ nome, matricula, onNome, onMatricula }) {
 
   return (
     <div className="form-group">
-      <label className="form-label">Direcionar para (Fiscal/Supervisor) *</label>
+      <label className="form-label">Direcionar para (Supervisor de Campo/Supervisor) *</label>
       <SearchSelect
         opcoes={fiscais.map(f => ({
           value: f.nome,
@@ -89,7 +89,7 @@ function CampoFiscalDestino({ nome, matricula, onNome, onMatricula }) {
           const achado = fiscais.find(f => f.nome === v)
           onMatricula(achado?.matricula || '')
         }}
-        placeholder={carregado ? 'Selecione o fiscal...' : 'Carregando...'}
+        placeholder={carregado ? 'Selecione o supervisor de campo...' : 'Carregando...'}
       />
     </div>
   )
@@ -348,7 +348,7 @@ export default function TratamentoReincidencia({ usuarioLogado, isOnline, onHome
         </div>
         <div style={{ fontSize: 17, fontWeight: 700 }}>🔁 Tratamento de Reincidência</div>
         <p style={{ fontSize: 12, opacity: 0.75, marginTop: 4 }}>
-          Relate a reincidência e direcione para o fiscal tratar
+          Relate a reincidência e direcione para o supervisor de campo tratar
         </p>
       </header>
 
@@ -370,7 +370,7 @@ export default function TratamentoReincidencia({ usuarioLogado, isOnline, onHome
                 </p>
                 <p style={{ color: '#64748b', fontSize: 12 }}>
                   {salvoOffline
-                    ? 'Quando a internet voltar, será enviada automaticamente ao fiscal.'
+                    ? 'Quando a internet voltar, será enviada automaticamente ao supervisor de campo.'
                     : `Direcionada para ${direcionadoPara}.`}
                 </p>
               </div>

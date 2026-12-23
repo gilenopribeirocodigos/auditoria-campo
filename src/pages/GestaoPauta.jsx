@@ -553,7 +553,7 @@ export default function GestaoPauta({ usuarioLogado, onVoltar }) {
     if (editando && !podeEditarReprogramar) { setErro('Seu perfil nao possui permissao para editar/reprogramar pauta.'); return }
     if (!editando && !podeCriar) { setErro('Seu perfil nao possui permissao para criar pauta.'); return }
     if (!formData.prefixo || !formData.fiscal_login || !formData.data_prevista) {
-      setErro('Prefixo, fiscal e data são obrigatórios.'); return
+      setErro('Prefixo, supervisor de campo e data são obrigatórios.'); return
     }
     // Bloqueia se prefixo não foi validado e há internet
     if (!prefixoValido && navigator.onLine) {
@@ -723,7 +723,7 @@ export default function GestaoPauta({ usuarioLogado, onVoltar }) {
     const vencidas = pautasFiltradasPainel.filter(p => calcStatus(p) === 'VENCIDA')
     if (vencidas.length === 0) { alert('Não há pautas vencidas!'); return }
     const linhas = vencidas.map(p =>
-      `▪️ ${p.prefixo} | Fiscal: ${p.fiscal_login} | Data: ${p.data_prevista}${p.os ? ` | OS: ${p.os}` : ''}${p.uc ? ` | UC: ${p.uc}` : ''}${p.motivo_auditoria ? ` | Motivo: ${p.motivo_auditoria}` : ''}`
+      `▪️ ${p.prefixo} | Supervisor de Campo: ${p.fiscal_login} | Data: ${p.data_prevista}${p.os ? ` | OS: ${p.os}` : ''}${p.uc ? ` | UC: ${p.uc}` : ''}${p.motivo_auditoria ? ` | Motivo: ${p.motivo_auditoria}` : ''}`
     ).join('\n')
     const msg = encodeURIComponent(
       `🚨 *PAUTAS DE FISCALIZAÇÃO VENCIDAS*\n\n${linhas}\n\nFavor regularizar!`
@@ -1327,12 +1327,12 @@ export default function GestaoPauta({ usuarioLogado, onVoltar }) {
             />
 
             <div className="form-group">
-              <label className="form-label">Fiscal Responsável *</label>
+              <label className="form-label">Supervisor de Campo Responsável *</label>
               <SearchSelect
                 opcoes={fiscais.map(f => ({ value: f.login, label: `${f.nome} (${f.login})` }))}
                 valor={formData.fiscal_login}
                 onSelecionar={v => upd('fiscal_login', v)}
-                placeholder="Selecione o fiscal..."
+                placeholder="Selecione o supervisor de campo..."
               />
             </div>
 
@@ -1500,7 +1500,7 @@ export default function GestaoPauta({ usuarioLogado, onVoltar }) {
                 className="form-textarea"
                 value={formData.observacao}
                 onChange={e => upd('observacao', e.target.value)}
-                placeholder="Texto livre — aparecerá para o fiscal na hora da auditoria..."
+                placeholder="Texto livre — aparecerá para o supervisor de campo na hora da auditoria..."
                 rows={3}
                 style={{ resize: 'vertical', minHeight: 72, fontFamily: 'inherit' }}
               />
