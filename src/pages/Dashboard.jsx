@@ -231,8 +231,12 @@ export default function Dashboard({ usuarioLogado, onVoltar }) {
       const nao        = auds.filter(a => a.status === 'NÃO ATENDE').length
       const notaMedia  = auds.length > 0 ? (auds.reduce((acc, a) => acc + Number(a.nota), 0) / auds.length).toFixed(1) : '—'
       const notaHoje   = audsHoje.length > 0 ? (audsHoje.reduce((acc, a) => acc + Number(a.nota), 0) / audsHoje.length).toFixed(1) : '—'
-      const pct        = meta > 0 ? Math.round((total / meta) * 100) : 0
-      const pctHoje    = metaDia > 0 ? Math.round((totalHoje / metaDia) * 100) : 0
+      // Sem meta cadastrada (ex.: fiscal com "Aparece em Metas por Fiscal"
+      // desligado, mas que tem auditorias no nome) não é "0% cumprido" — é
+      // "não há meta pra cumprir". Mostra como 100% (sem nada faltando) em
+      // vez de aparecer como se tivesse zerado a meta.
+      const pct        = meta > 0 ? Math.round((total / meta) * 100) : 100
+      const pctHoje    = metaDia > 0 ? Math.round((totalHoje / metaDia) * 100) : 100
       const faltam     = Math.max(0, meta - total)
       const faltamHoje = Math.max(0, metaDia - totalHoje)
       return { ...f, meta, metaDia, total, totalHoje, atende, parcial, nao, notaMedia, notaHoje, pct, pctHoje, faltam, faltamHoje }
