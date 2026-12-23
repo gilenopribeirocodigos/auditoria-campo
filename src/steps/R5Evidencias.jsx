@@ -115,7 +115,7 @@ export default function R5Evidencias({ form, upd, next, prev }) {
         Adicione pelo menos <strong>1 foto</strong> de evidência.
       </p>
       <p style={{ fontSize: 12, color: '#94a3b8', marginBottom: 20, lineHeight: 1.5 }}>
-        📍 As fotos serão marcadas com GPS, nome do fiscal e data/hora automaticamente.
+        📍 As fotos serão marcadas com GPS, nome do supervisor de campo e data/hora automaticamente.
       </p>
 
       {/* ── Fotos de evidência ── */}

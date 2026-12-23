@@ -919,7 +919,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
           }}>← Voltar para Home</button>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <h1 style={{ fontSize: 18, fontWeight: 800 }}>📍 Fiscais em Campo</h1>
+              <h1 style={{ fontSize: 18, fontWeight: 800 }}>📍 Supervisores em Campo</h1>
               <p style={{ fontSize: 11, opacity: 0.85, marginTop: 2 }}>
                 {aba === 'vivo' && `${ativos.length} online · ${ausentes.length} offline/visto(s) nas últimas 24h — atualiza a cada 60s`}
                 {aba === 'historico' && 'Histórico de rota'}
@@ -975,7 +975,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
                   comportamento antigo de uma rota por dia. */}
               <div style={{ fontSize: 12, color: '#fff', opacity: 0.9, paddingBottom: 10 }}>
                 📆 {filtros.periodoLabel}
-                {filtroHierarquicoAtivo && ` · ${fiscaisDropdown.length} fiscal(is) nos filtros`}
+                {filtroHierarquicoAtivo && ` · ${fiscaisDropdown.length} supervisor(es) de campo nos filtros`}
               </div>
             </div>
           )}
@@ -986,7 +986,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
                   ao trocar filtro/período (ver useEffect de carregarRelatorio). */}
               <div style={{ fontSize: 12, color: '#fff', opacity: 0.9, paddingBottom: 10 }}>
                 📆 {filtros.periodoLabel}
-                {filtroHierarquicoAtivo && ` · ${fiscaisDropdown.length} fiscal(is) nos filtros`}
+                {filtroHierarquicoAtivo && ` · ${fiscaisDropdown.length} supervisor(es) de campo nos filtros`}
               </div>
             </div>
           )}
@@ -1002,7 +1002,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
           <PainelFiltros
             filtros={filtros}
             titulo="🔍 Filtros do Mapa"
-            badge={aba === 'historico' ? 'filtra a lista de fiscais' : aba === 'relatorio' ? 'filtra os fiscais do relatório' : 'filtra fiscais visíveis'}
+            badge={aba === 'historico' ? 'filtra a lista de supervisores de campo' : aba === 'relatorio' ? 'filtra os supervisores de campo do relatório' : 'filtra supervisores de campo visíveis'}
           />
           {aba === 'vivo' && (
             <p style={{ fontSize: 11, color: '#64748b', marginTop: -8, marginBottom: 8 }}>
@@ -1026,7 +1026,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
       {filtroHierarquicoAtivo && aba === 'vivo' && presencasFiltradas.length === 0 && presencas.length > 0 && (
         <div style={{ maxWidth: 900, margin: '0 auto', width: '100%', padding: '0 16px 12px', boxSizing: 'border-box' }}>
           <div style={{ background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: 10, padding: '10px 14px', fontSize: 12, color: '#c2410c', fontWeight: 600 }}>
-            ⚠️ {presencas.length} fiscal(is) com presença recente, mas nenhum bate com os filtros selecionados.
+            ⚠️ {presencas.length} supervisor(es) de campo com presença recente, mas nenhum bate com os filtros selecionados.
           </div>
         </div>
       )}
@@ -1081,7 +1081,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
       {aba === 'historico' && resumoHistorico && resumoHistorico.total > 0 && (
         <div style={{ maxWidth: 900, margin: '0 auto', width: '100%', padding: '0 16px 10px', boxSizing: 'border-box' }}>
           <div style={{ background: '#f0fdf4', border: '1px solid #86efac', color: '#166534', borderRadius: 10, padding: '8px 12px', fontSize: 12, fontWeight: 700 }}>
-            ✅ {resumoHistorico.total} ponto(s) exibido(s) em amostra otimizada {resumoHistorico.legendaDias ? `em ${resumoHistorico.legendaDias.length} dia(s)` : resumoHistorico.legendaFiscais ? `de ${resumoHistorico.legendaFiscais.length} fiscal(is)` : 'nesse período'}, entre {resumoHistorico.inicio} e {resumoHistorico.fim} — confirma que a captura está gravando de verdade, mesmo sem deslocamento visível no mapa.
+            ✅ {resumoHistorico.total} ponto(s) exibido(s) em amostra otimizada {resumoHistorico.legendaDias ? `em ${resumoHistorico.legendaDias.length} dia(s)` : resumoHistorico.legendaFiscais ? `de ${resumoHistorico.legendaFiscais.length} supervisor(es) de campo` : 'nesse período'}, entre {resumoHistorico.inicio} e {resumoHistorico.fim} — confirma que a captura está gravando de verdade, mesmo sem deslocamento visível no mapa.
           </div>
           {/* [DPL] Legenda de cores — por DIA quando é 1 fiscal só em vários
               dias (comportamento antigo), ou por FISCAL quando o filtro do
@@ -1154,7 +1154,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
           background: '#fff', borderRadius: 12, padding: '12px 20px',
           boxShadow: '0 4px 16px rgba(0,0,0,0.15)', fontSize: 13, color: '#64748b', textAlign: 'center', zIndex: 1000,
         }}>
-          📭 Nenhum fiscal com presença nas últimas 24h
+          📭 Nenhum supervisor de campo com presença nas últimas 24h
         </div>
       )}
 
@@ -1239,7 +1239,7 @@ export default function MapaFiscais({ usuarioLogado, onVoltar }) {
       {aba === 'relatorio' && (
         <div style={{ maxWidth: 900, margin: '0 auto', width: '100%', padding: 16, boxSizing: 'border-box' }}>
           <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 14 }}>
-            <p style={{ fontSize: 13, fontWeight: 800, color: '#0f172a', marginBottom: 4 }}>Permanência por fiscal</p>
+            <p style={{ fontSize: 13, fontWeight: 800, color: '#0f172a', marginBottom: 4 }}>Permanência por supervisor de campo</p>
             <p style={{ fontSize: 11, color: '#64748b', marginBottom: 12 }}>{filtros.periodoLabel}</p>
 
             {carregandoRelatorio && <CarregandoHexagono texto="Calculando..." tamanho={44} padding={20} />}

@@ -230,7 +230,7 @@ export default function PaginaAssinarSesmt({ tokenUUID }) {
     if (restringeAParticipantes && participantesAcao.length > 0) {
       const participanteEncontrado = participantesAcao.find(p => p.nome?.trim().toLowerCase() === nome.trim().toLowerCase())
       if (!participanteEncontrado) {
-        setErro(`"${nome.trim()}" não está na lista de participantes. Somente as pessoas cadastradas pelo fiscal podem assinar.`)
+        setErro(`"${nome.trim()}" não está na lista de participantes. Somente as pessoas cadastradas pelo usuário podem assinar.`)
         return
       }
       if (participanteEncontrado.assinatura_url) {
@@ -290,8 +290,8 @@ export default function PaginaAssinarSesmt({ tokenUUID }) {
 
   if (fase === 'carregando') return <div style={styles.tela}><CarregandoHexagono texto="Aguarde um momento..." tamanho={64} padding={60} /></div>
   if (fase === 'erro')       return telaSimples('❌', 'Link inválido', 'Este link não existe ou foi removido.', '#dc2626')
-  if (fase === 'expirado')   return telaSimples('⏰', 'Link expirado', 'O prazo para assinar encerrou. Solicite um novo link ao fiscal.', '#d97706')
-  if (fase === 'encerrado')  return telaSimples('🔒', 'Link encerrado', 'O fiscal encerrou este link.', '#64748b')
+  if (fase === 'expirado')   return telaSimples('⏰', 'Link expirado', 'O prazo para assinar encerrou. Solicite um novo link ao usuário.', '#d97706')
+  if (fase === 'encerrado')  return telaSimples('🔒', 'Link encerrado', 'O usuário encerrou este link.', '#64748b')
 
   if (fase === 'sucesso') return (
     <div style={styles.tela}>

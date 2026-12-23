@@ -88,7 +88,7 @@ function ResumoPorFiscal({ porFiscal, status, aberto, onToggle }) {
   return (
     <div className={`tma-resumo-fiscal ${classe}`}>
       <div className="tma-resumo-fiscal-header" onClick={onToggle}>
-        <strong>📋 {rotulo} por Fiscal ({itens.length})</strong>
+        <strong>📋 {rotulo} por Supervisor de Campo ({itens.length})</strong>
         <span>{aberto ? '▾' : '▸'}</span>
       </div>
       {aberto && (
@@ -132,7 +132,7 @@ function CartaoAlerta({ alerta }) {
       </div>
 
       <div className="tma-dados-grid">
-        <div><span>Fiscal</span><strong>{alerta.fiscal_nome || alerta.lider || 'Não informado'}</strong></div>
+        <div><span>Supervisor de Campo</span><strong>{alerta.fiscal_nome || alerta.lider || 'Não informado'}</strong></div>
         <div><span>Ordem de Serviço</span><strong>{alerta.ordem_servico || 'Não informada'}</strong></div>
         <div><span>Atividade</span><strong>{alerta.tipo_atividade || 'Não informada'}</strong></div>
         <div><span>Grupo</span><strong>{alerta.grupo_atividade || 'Não informado'}</strong></div>
@@ -224,7 +224,7 @@ export default function AlertasTMA({ onVoltar }) {
     const linhas = resultado.alertas.map(alerta => ({
       Código: alerta.codigo_alerta,
       Status: alerta.status_tratamento,
-      Fiscal: alerta.fiscal_nome || alerta.lider,
+      'Supervisor de Campo': alerta.fiscal_nome || alerta.lider,
       Equipe: alerta.recurso,
       'Ordem de Serviço': alerta.ordem_servico,
       Atividade: alerta.tipo_atividade,
@@ -277,14 +277,14 @@ export default function AlertasTMA({ onVoltar }) {
               <input type="date" value={filtros.dataFim} onChange={e => { setPeriodo('periodo'); setFiltros({ ...filtros, dataFim: e.target.value }) }} />
             </label>
             <label>
-              Fiscal
+              Supervisor de Campo
               <select value={filtros.fiscal} onChange={e => setFiltros({ ...filtros, fiscal: e.target.value })}>
                 <option value="">Todos</option>
                 {(resultado.fiscais || []).map(fiscal => <option key={fiscal} value={fiscal}>{fiscal}</option>)}
               </select>
             </label>
             <label className="tma-busca">
-              Código, OS, equipe, fiscal ou atividade
+              Código, OS, equipe, supervisor de campo ou atividade
               <input
                 type="search"
                 placeholder="Digite para localizar..."

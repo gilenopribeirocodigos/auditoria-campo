@@ -89,7 +89,7 @@ export default function MotivosSesmt({ onVoltar }) {
       </header>
       <main className="app-content">
         <p style={{ fontSize: 13, color: '#64748b', marginBottom: 16 }}>
-          Cadastre os motivos disponíveis para cada tipo de ação SESMT. Ao registrar, o fiscal escolhe
+          Cadastre os motivos disponíveis para cada tipo de ação SESMT. Ao registrar, o usuário escolhe
           um motivo dentro da lista do tipo selecionado. Remover um motivo daqui não altera ações já registradas com esse texto.
         </p>
 

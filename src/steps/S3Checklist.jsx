@@ -252,7 +252,7 @@ export default function S3Checklist({ form, upd, setForm, next, prev }) {
       )}
 
       <div style={{ marginTop: 8 }}>
-        <Textarea label="Feedback do Fiscal" value={form.feedback} onChange={v => upd('feedback', v)}
+        <Textarea label="Feedback do Supervisor de Campo" value={form.feedback} onChange={v => upd('feedback', v)}
           placeholder="Observações gerais, comportamento da equipe, situações encontradas..." rows={3} />
       </div>
 

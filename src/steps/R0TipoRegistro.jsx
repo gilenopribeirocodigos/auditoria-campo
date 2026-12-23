@@ -104,7 +104,7 @@ export default function R0TipoRegistro({ form, upd, next, onAbrirOcorrencia, onA
               Tratamento de Retrabalho
             </p>
             <p style={{ fontSize: 12, color: '#64748b', lineHeight: 1.4 }}>
-              Relate um serviço que precisou ser refeito e direcione para o fiscal tratar
+              Relate um serviço que precisou ser refeito e direcione para o supervisor de campo tratar
             </p>
           </div>
           <div style={{ fontSize: 18, color: '#4338ca' }}>›</div>
@@ -137,7 +137,7 @@ export default function R0TipoRegistro({ form, upd, next, onAbrirOcorrencia, onA
               Abertura de Ocorrência
             </p>
             <p style={{ fontSize: 12, color: '#64748b', lineHeight: 1.4 }}>
-              Relate um problema (ex: devolução de material não realizada) e direcione para o fiscal tratar
+              Relate um problema (ex: devolução de material não realizada) e direcione para o supervisor de campo tratar
             </p>
           </div>
           <div style={{ fontSize: 18, color: '#78350f' }}>›</div>
@@ -168,7 +168,7 @@ export default function R0TipoRegistro({ form, upd, next, onAbrirOcorrencia, onA
               Tratamento de Reincidência
             </p>
             <p style={{ fontSize: 12, color: '#64748b', lineHeight: 1.4 }}>
-              Área com desligamentos repetidos (OE/ABRG/PDF/AL) e direcione para o fiscal tratar
+              Área com desligamentos repetidos (OE/ABRG/PDF/AL) e direcione para o supervisor de campo tratar
             </p>
           </div>
           <div style={{ fontSize: 18, color: '#c2410c' }}>›</div>

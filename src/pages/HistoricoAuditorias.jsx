@@ -132,7 +132,7 @@ function montarConteudoImpressaoAuditoria(a, formatData) {
     ${infoRow('No. AS',         a.numero_as)}
     ${infoRow('Tipo Auditoria', labelTipoAuditoria)}
     ${a.motivo_auditoria ? infoRow('Motivo da Auditoria', a.motivo_auditoria) : ''}
-    ${infoRow('Fiscal',         a.fiscal)}
+    ${infoRow('Supervisor de Campo', a.fiscal)}
     ${infoRow('Matrícula',      a.matricula)}
     ${infoRow('Equipe',         a.prefixo)}
     ${infoRow('OS',             a.os)}
@@ -159,7 +159,7 @@ function montarConteudoImpressaoAuditoria(a, formatData) {
 
   ${(a.feedback || a.observacoes) ? `
   <div style="background:#fffbeb;border:2px solid #fcd34d;border-radius:16px;padding:16px;margin-bottom:16px;">
-    ${a.feedback ? `<p style="font-size:12px;font-weight:900;color:#92400e;margin:0 0 4px 0;text-transform:uppercase;letter-spacing:0.5px;">Feedback do Fiscal:</p><p style="font-size:14px;color:#1e293b;font-weight:600;line-height:1.6;margin:0 0 ${a.observacoes ? '12px' : '0'} 0;">${a.feedback}</p>` : ''}
+    ${a.feedback ? `<p style="font-size:12px;font-weight:900;color:#92400e;margin:0 0 4px 0;text-transform:uppercase;letter-spacing:0.5px;">Feedback do Supervisor de Campo:</p><p style="font-size:14px;color:#1e293b;font-weight:600;line-height:1.6;margin:0 0 ${a.observacoes ? '12px' : '0'} 0;">${a.feedback}</p>` : ''}
     ${a.observacoes ? `<p style="font-size:12px;font-weight:900;color:#92400e;margin:0 0 4px 0;text-transform:uppercase;letter-spacing:0.5px;">Observações:</p><p style="font-size:14px;color:#1e293b;font-weight:600;line-height:1.6;margin:0;">${a.observacoes}</p>` : ''}
   </div>` : ''}
 
@@ -421,7 +421,7 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
   }
 
   const confirmarReabrir = async () => {
-    if (!fiscalSelecionado) { setReabrirErro('Selecione o fiscal.'); return }
+    if (!fiscalSelecionado) { setReabrirErro('Selecione o supervisor de campo.'); return }
     setReabrindo(true); setReabrirErro('')
     try {
       await reabrirAuditoria(detalhe.id, fiscalSelecionado, usuarioLogado.nome)
@@ -459,10 +459,10 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
         return {
           'Data':                   formatData(a.data_auditoria),
           'Hora':                   a.hora_auditoria || '',
-          'Fiscal (Sup. Campo)':    a.fiscal || '',
+          'Supervisor de Campo (Auditor)':    a.fiscal || '',
           'Matrícula':              a.matricula || '',
           'Equipe (Prefixo)':       a.prefixo || '',
-          'Supervisor de Campo':    sup.campo || '',
+          'Supervisor de Campo (Prefixo)':    sup.campo || '',
           'Supervisor Operacional': sup.op || '',
           'No. AS':                 a.numero_as || '',
           'OS':                     a.os || '',
@@ -478,7 +478,7 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
           'Longitude':              a.lng || '',
           'Eletricista 1':          a.nome_eletricista || '',
           'Eletricista 2':          a.nome_eletricista2 || '',
-          'Feedback Fiscal':        a.feedback || '',
+          'Feedback Supervisor de Campo': a.feedback || '',
           'Observações':            a.observacoes || '',
           'Qtd Fotos':              Array.isArray(a.fotos_urls) ? a.fotos_urls.length : 0,
           'NC Pendentes':           ncsDaAuditoria.filter(n => n.status_tratamento === 'PENDENTE').length,
@@ -503,7 +503,7 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
       if (todasNcs.length > 0) {
         const linhasNc = todasNcs.map(nc => ({
           'No. AS':               nc.numero_as || '',
-          'Fiscal':                nc.fiscal || '',
+          'Supervisor de Campo':   nc.fiscal || '',
           'Prefixo':               nc.prefixo || '',
           'OS':                    nc.os || '',
           'UC':                    nc.uc || '',
@@ -782,7 +782,7 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
 
             {detalhe.reaberta && (
               <div style={{ background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: 10, padding: '10px 14px', marginBottom: 14, fontSize: 13, color: '#92400e' }}>
-                🔓 <strong>Auditoria reaberta</strong> por {detalhe.reaberta_por} — aguardando correção do fiscal <strong>{detalhe.reaberta_para}</strong>
+                🔓 <strong>Auditoria reaberta</strong> por {detalhe.reaberta_por} — aguardando correção do supervisor de campo <strong>{detalhe.reaberta_para}</strong>
               </div>
             )}
 
@@ -803,7 +803,7 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
                 ['Tipo Auditoria', detalhe.tipo_auditoria === 'DESEMPENHO' ? '📊 Desempenho Op.' : '✅ Pós Serviço'],
                 ['Motivo Auditoria', detalhe.motivo_auditoria],
                 ['Tipo Serviço',   detalhe.tipo_servico + (detalhe.produtivo ? ' · Produtivo' : ' · Improdutivo')],
-                ['Fiscal',         detalhe.fiscal],
+                ['Supervisor de Campo (Auditor)', detalhe.fiscal],
                 ['Matrícula',      detalhe.matricula],
                 ['Equipe',         detalhe.prefixo],
                 ['Sup. Campo',     filtros.mapPrefixo[detalhe.prefixo]?.campo],
@@ -837,7 +837,7 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
             {(detalhe.feedback || detalhe.observacoes) && (
               <div style={{ background: '#fffbeb', border: '1px solid #fcd34d', borderRadius: 12, padding: '12px 14px', marginBottom: 14 }}>
                 {detalhe.feedback && <>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: '#92400e', marginBottom: 4 }}>FEEDBACK DO FISCAL:</p>
+                  <p style={{ fontSize: 11, fontWeight: 700, color: '#92400e', marginBottom: 4 }}>FEEDBACK DO SUPERVISOR DE CAMPO:</p>
                   <p style={{ fontSize: 13, color: '#78350f', lineHeight: 1.5, marginBottom: detalhe.observacoes ? 10 : 0 }}>{detalhe.feedback}</p>
                 </>}
                 {detalhe.observacoes && <>
@@ -930,10 +930,10 @@ export default function HistoricoAuditorias({ usuarioLogado, onVoltar }) {
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: 20 }}>
           <div style={{ background: '#fff', borderRadius: 16, padding: '24px 20px', width: '100%', maxWidth: 400 }}>
             <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 6 }}>🔓 Reabrir Auditoria</h3>
-            <p style={{ fontSize: 13, color: '#64748b', marginBottom: 18 }}>A auditoria <strong>{detalhe?.prefixo}</strong> será devolvida ao fiscal para correção.</p>
-            <label style={{ fontSize: 12, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 6 }}>Devolver para o fiscal:</label>
+            <p style={{ fontSize: 13, color: '#64748b', marginBottom: 18 }}>A auditoria <strong>{detalhe?.prefixo}</strong> será devolvida ao supervisor de campo para correção.</p>
+            <label style={{ fontSize: 12, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 6 }}>Devolver para o supervisor de campo:</label>
             <select value={fiscalSelecionado} onChange={e => setFiscalSelecionado(e.target.value)} className="form-input" style={{ marginBottom: 16, fontSize: 14 }}>
-              <option value="">Selecione o fiscal...</option>
+              <option value="">Selecione o supervisor de campo...</option>
               {fiscais.map(f => <option key={f.login} value={f.login}>{f.nome} ({f.login})</option>)}
             </select>
             {reabrirErro && <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '10px 12px', fontSize: 13, color: '#b91c1c', marginBottom: 14 }}>❌ {reabrirErro}</div>}

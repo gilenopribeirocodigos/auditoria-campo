@@ -101,7 +101,7 @@ export default function FeedbacksPDF({ usuarioLogado, onVoltar }) {
         backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', paddingRight: 32,
       }}>
         <option value="equipe">Equipe (Prefixo)</option>
-        <option value="fiscal">Fiscal</option>
+        <option value="fiscal">Supervisor de Campo</option>
       </select>
     </div>
   )
@@ -215,14 +215,14 @@ export default function FeedbacksPDF({ usuarioLogado, onVoltar }) {
                   </p>
                 )}
                 <p style={{ fontSize: 12, opacity: 0.75, marginTop: 2 }}>
-                  Agrupado por: {agruparPor === 'equipe' ? 'Equipe (Prefixo)' : 'Fiscal'}
+                  Agrupado por: {agruparPor === 'equipe' ? 'Equipe (Prefixo)' : 'Supervisor de Campo'}
                 </p>
               </div>
               <div style={{ textAlign: 'right' }}>
                 <div style={{ fontSize: 32, fontWeight: 900 }}>{auditorias.length}</div>
                 <div style={{ fontSize: 11, opacity: 0.8 }}>feedbacks no período</div>
                 <div style={{ fontSize: 11, opacity: 0.7, marginTop: 4 }}>
-                  {grupos.length} {agruparPor === 'equipe' ? 'equipe(s)' : 'fiscal(is)'}
+                  {grupos.length} {agruparPor === 'equipe' ? 'equipe(s)' : 'supervisor(es) de campo'}
                 </div>
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function FeedbacksPDF({ usuarioLogado, onVoltar }) {
                         marginBottom: a.observacoes ? 8 : 0,
                       }}>
                         <p style={{ fontSize: 10, fontWeight: 700, color: '#92400e', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>
-                          Feedback do Fiscal:
+                          Feedback do Supervisor de Campo:
                         </p>
                         <p style={{ fontSize: 13, color: '#78350f', lineHeight: 1.6, margin: 0 }}>{a.feedback}</p>
                       </div>

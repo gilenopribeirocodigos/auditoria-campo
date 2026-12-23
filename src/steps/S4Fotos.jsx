@@ -35,7 +35,7 @@ function processarFoto(file, lat, lng, prefixo, fiscal) {
         const linhas = [ts]
         if (lat && lng) linhas.push(`GPS: ${lat}, ${lng}`)
         if (prefixo)   linhas.push(`Equipe: ${prefixo}`)
-        if (fiscal)    linhas.push(`Fiscal: ${fiscal}`)
+        if (fiscal)    linhas.push(`Supervisor de Campo: ${fiscal}`)
 
         const boxH = linhas.length * lineH + pad * 2
         const boxY = img.height - boxH - 10

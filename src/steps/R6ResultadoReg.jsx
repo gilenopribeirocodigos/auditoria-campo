@@ -126,7 +126,7 @@ export default function R6ResultadoReg({ form, onConcluir, prev, isOnline }) {
 
           <div style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:18px;margin-bottom:16px;">
             <p style="font-size:17px;font-weight:900;color:#1e293b;margin:0 0 12px 0;">Dados do Registro</p>
-            ${infoRow('Fiscal',       form.fiscal)}
+            ${infoRow('Supervisor de Campo', form.fiscal)}
             ${infoRow('Matrícula',    form.matricula_fiscal)}
             ${infoRow('Data / Hora',  `${form.data} às ${form.hora}`)}
             ${form.endereco      ? infoRow('Local',         form.endereco) : ''}
@@ -245,7 +245,7 @@ export default function R6ResultadoReg({ form, onConcluir, prev, isOnline }) {
          </div>` : ''}
     <div style="background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:4px 0;margin-bottom:16px;">
       <table style="width:100%;border-collapse:collapse;">
-        ${[['Fiscal',form.fiscal],['Matrícula',form.matricula_fiscal],['Data/Hora',`${form.data} às ${form.hora}`],
+        ${[['Supervisor de Campo',form.fiscal],['Matrícula',form.matricula_fiscal],['Data/Hora',`${form.data} às ${form.hora}`],
            ['Local',form.endereco],['GPS',form.lat?`${form.lat?.toFixed(5)}, ${form.lng?.toFixed(5)}`:null],
            ['Motivo',form.motivo],['Tema',form.tema],['Carga Horária',form.carga_horaria]]
           .filter(([,v])=>v)
@@ -367,7 +367,7 @@ export default function R6ResultadoReg({ form, onConcluir, prev, isOnline }) {
       <div className="card" style={{ marginBottom: 14 }}>
         <p style={{ fontSize: 12, fontWeight: 700, color: '#374151', marginBottom: 10 }}>Resumo</p>
         {[
-          ['Fiscal',        form.fiscal],
+          ['Supervisor de Campo', form.fiscal],
           ['Data/Hora',     `${form.data} às ${form.hora}`],
           ['Local',         form.endereco],
           ['Motivo',        form.motivo],

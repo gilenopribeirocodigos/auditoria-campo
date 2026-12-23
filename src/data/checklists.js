@@ -296,7 +296,7 @@ export const CHECKLISTS = {
           { id: 2,  cat: 'COMPORTAMENTO', p: 'A postura verbal e corporal de todos os integrantes foi profissional, educada e segura?' },
           { id: 3,  cat: 'QUALIDADE',     p: 'Em caso de Casa Fechada, a equipe fez o registro claro de que a residência estava trancada/inacessível?' },
           { id: 4,  cat: 'QUALIDADE',     p: 'Em caso de defeito interno (responsabilidade do cliente), a equipe realizou a baixa de forma correta?' },
-          { id: 5,  cat: 'COMPORTAMENTO', p: 'Em caso de Endereço não localizado, a equipe acionou o Fiscal/COI antes da conclusão?' },
+          { id: 5,  cat: 'COMPORTAMENTO', p: 'Em caso de Endereço não localizado, a equipe acionou o Supervisor de Campo/COI antes da conclusão?' },
           { id: 6,  cat: 'COMPORTAMENTO', p: 'Sobre o Procedimento 360º, a equipe verificou o disjuntor geral do padrão?' },
           { id: 7,  cat: 'COMPORTAMENTO', p: 'Sobre o Procedimento 360º, foi realizado teste de tensão/teste visual no medidor?' },
           { id: 8,  cat: 'COMPORTAMENTO', p: 'Sobre o Procedimento 360º, foi verificada a integridade do ramal de ligação no poste?' },
